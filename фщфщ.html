@@ -1,0 +1,77 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задания 1 и 2</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .orange {
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="addNumber()">Добавить число</button>
+    <div id="tableContainer"></div>
+
+    <script>
+        let numbers = Array.from({length: 30}, () => Math.floor(Math.random() * 100));
+        
+        function createTable() {
+            const table = document.createElement('table');
+            const tbody = document.createElement('tbody');
+            let index = 0;
+            
+            for (let i = 0; i < 5; i++) {
+                const row = document.createElement('tr');
+                for (let j = 0; j < 6; j++) {
+                    const cell = document.createElement('td');
+                    const num = numbers[index];
+                    cell.textContent = num;
+                    if (num >= 50) cell.classList.add('orange');
+                    row.appendChild(cell);
+                    index++;
+                }
+                tbody.appendChild(row);
+            }
+            
+            table.appendChild(tbody);
+            document.getElementById('tableContainer').innerHTML = '';
+            document.getElementById('tableContainer').appendChild(table);
+        }
+        
+        function addNumber() {
+            const newNum = Math.floor(Math.random() * 100);
+            numbers.push(newNum);
+            
+            const table = document.querySelector('#tableContainer table');
+            const rows = table.querySelectorAll('tr');
+            const lastRow = rows[rows.length - 1];
+            
+            const cell = document.createElement('td');
+            cell.textContent = newNum;
+            if (newNum >= 50) cell.classList.add('orange');
+            
+            if (lastRow.children.length < 6) {
+                lastRow.appendChild(cell);
+            } else {
+                const newRow = document.createElement('tr');
+                newRow.appendChild(cell);
+                table.querySelector('tbody').appendChild(newRow);
+            }
+        }
+        
+        window.onload = createTable;
+    </script>
+</body>
+</html>
+```
